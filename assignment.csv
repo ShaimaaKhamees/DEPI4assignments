@@ -1,0 +1,70 @@
+User Story,Test Scenario ID,Test Scenario,Feature,Test Condition,Test Case ID,Test Case,Test Case Description,Test Precondition,Test Steps,Test Data,Expected Test Result,Actual Result,Test Status,Priority,Dependency
+Employee Break Ticketing System,,,navigation,,TC-BTSys-nav-1,navigate to Break Ticketing System Section,verify that the user can access Break ticket system,The user is logged into the system,1-navigate to Break Ticketing System Section using URL file:///E:/DEPI4/3ManualTesting/Demo.html,the user login with his authentication,the user access BreakTicket System Successfully and the form of submission appear with his ticket history list,,,,
+,TS1,Submitting a Break Ticket ,name,Mandatory,TC-Submit-name-1,Mandatory,"verify that if the user let the name field empty , the system prevent him to submit",all other fields in the form are valid to ensure that the empty name field only happen and cant submit the ticket because of it,"1-keep the name field empty
+2-all other fields must be filled with their valid data",,,,,,
+,,,,Valid name input,TC-Submit-name-2,Must contain only alphabetic characters and spaces,verify that the name accept group of characters must be alphabetics and spaces without any number nor special characters and the string length between 2 and 50 characters only with trimmed spaces at leading and trailing,,,"John Doe
+
+John123
+
+ John_Doe ",,,,,
+,,,,,TC-Submit-name-3,Should not contain numbers or special characters,,,,,,,,,
+,,,,valid name length,TC-Submit-name-4,Minimum length: 2 characters.,,,,,,,,,
+,,,,,TC-Submit-name-5,Maximum length: 50 characters,,,,,,,,,
+,,,,,TC-Submit-name-6,Leading and trailing spaces should be trimmed,,,,,,,,,
+,,,,,TC-Submit-name-7,The name must match the registered employee name in the system,,,,,,,,,
+,,,,,TC-Submit-name-8,Error message displayed for invalid input,,,,,,,,,
+,,,,Invalid name input,TC-Submit-name-9,Invalid name contain numbers or special characters,"verify that the ticket willnot be submitted if the name has numbers , special characters or the name length less than 2 or greater than 50 ",,,"johnDoe123@gmail.com
+
+J
+
+Asdfghnbckiwhdnbgfikmnbvdfgjhjkkhjgdyyubsfthfghvvhhioiuuihhhughgugyugyuggyghyghgggghjksd",,,,,
+,,,,Invalid name length,TC-Submit-name-10,invalid name length less than 2 or greater than 50 ,,,,,,,,,
+,,,,Empty,TC-Submit-name-11,invalid that the name doesn’t accept empty value,verify that the name doesn’t accept empty value,,,empty,,,,,
+,,,,,,,,,,,,,,,
+,,,break start time,Mandatory,TC-Submit-Stime-1,Mandatory,"verify that if the user keep the break start time field empty , the system prevent him to submit",,,,,,,,
+,,,,Valid,TC-Submit-Stime-2,Valid that Must be in 24-hour format,verify that the break start time field accept 24 hour format only,,," 14:30
+09:15",,,,,
+,,,,,TC-Submit-Stime-3,"Valid that The time must be within the employee's shift hours from 08:00 and
+17:00 ","verify that The time must be within the employee's shift hours from 08:00 and
+17:00 ",,,"between 08:00 and
+17:00",,,,,
+,,,,,TC-Submit-Stime-4,Valid that The start time must be greater than the current system time,verify that The start time must be greater than the current system time,,,future timestamp,,,,,
+,,,,Invalid,TC-Submit-Stime-5,Invalid that start break time is not be in 24-hour format,"verify that the ticket willnot be submitted if the break start time is not ifn 24 format , in the shift hours nor in the future time",,,"99:99 
+25:00",,,,,
+,,,,,TC-Submit-Stime-6,"The time is not in the employee's shift hours from 08:00 and
+17:00 ",,,,"18:00
+7:00",,,,,
+,,,,,TC-Submit-Stime-7,Invalid that The start time less than the current system time,,,,past timestamp,,,,,
+,,,,Empty,TC-Submit-Stime-8,invalid that the start time doesn’t accept empty value,verify that tye ticket cant be submitted when  the start time accept empty value,,,,,,,,
+,,,Break Duration ,Mandatory,TC-Submit-BrkDur1,Mandatory,"verify that if the user let the Break duration field empty , the system prevent him to submit",,,,,,,,
+,,,,Valid,TC-Submit-BrkDur2,Valid that Break duration must not exceed the company-defined maximum,verify that Break duration must not exceed the company-defined maximum ,,,1 hour,,,,,
+,,,,,TC-Submit-BrkDur3,Valid that return time > start time,verify that return time > start time,,,,,,,,
+,,,,,TC-Submit-BrkDur4,Valid that Return time must be within the shift hours,verify that Return time must be within the shift hours,,,,,,,,
+,,,,,TC-Submit-BrkDur5,Valid that Employees cannot submit overlapping break tickets,verify that Employees cannot submit overlapping break tickets,,,,,,,,
+,,,,,TC-Submit-BrkDur6,"Valid that The system should automatically calculate the return time based on the start time
+and duration","verify that The system should automatically calculate the return time based on the start time
+and duration",,,,,,,,
+,,,,,TC-Submit-BrkDur7,Valid that display an error If the duration exceeds the allowed limit,verify that display an error If the duration exceeds the allowed limit,,,,,,,,
+,,,,Invalid,TC-Submit-BrkDur8,Invalid that Break duration exceed the company-defined maximum,verify that the ticket cant be submitted when Break duration exceed the company-defined maximum,,,,,,,,
+,,,,,TC-Submit-BrkDur9,Invalid that return time < start time,verify that the ticket cant be submitted when  return time < start time,,,,,,,,
+,,,,,TC-Submit-BrkDur10,inValid that Return time is not within the shift hours,verify that the ticket cant be submitted when Return time is not within the shift hours,,,,,,,,
+,,,,,TC-Submit-BrkDur11,,,,,,,,,,
+,,,,Empty,,invalid that the duration  doesn’t accept empty value,verify that the ticket cant be submitted when the user keep the field empty value,,,,,,,,
+,,,display a success message confirming ticket submission,,,,,,,,,,,,
+,,,break ticket appears in pending section,,,,,,,,,,,,
+,TS2,Approving a Break Ticket (Manager) ,The manager views a list of submitted break tickets,,,,,The manager is logged into the system,,,,,,,
+,,,selects one for approval,,,,,,,,,,,,
+,,," The system should show ticket details, including employee name, start time, and
+return time",,,,,,,,,,,,
+,,,"The manager can click the ""Approve"" button",,,,,,,,,,,,
+,,,"The ticket status should update to ""Approved"" and notify the employee",,,,,,,,,,,,
+,TS3,Rejecting a Break Ticket (Manager) ,prompt the manager to enter a reason for rejection,,,,,The manager is logged into the system,,,,,,,
+,,,"The ticket status should update to ""Rejected""",,,,,,,,,,,,
+,,,"the employee should receive a
+notification with the rejection reason",,,,,,,,,,,,
+,TS4,Viewing Break History (Employee) ,"The employee navigates to the ""Break History"" section",,,,,The employee is logged into the system,,,,,,,
+,,,"The system should display a list of all their submitted break tickets, including
+status (approved, rejected, pending), start and return times, and any rejection reasons",,,,,,,,,,,,
+,TS5,System Validation of Break Duration ,"The system should display an error message: ""Break duration exceeds the allowed
+limit."" ",,,,,An employee submits a break ticket,,,,,,,
+,,,The ticket should not be submitted,,,,,,,,,,,,
